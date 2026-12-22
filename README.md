@@ -2,7 +2,7 @@
 
 **Author:** Mina Joseph Wageeh  
 **Track:** GDG on Campus CIC — JavaScript BOM & GitHub Session  
-**Live Link:** _Add your GitHub Pages URL here after publishing (`https://<username>.github.io/<repo-name>/`)_
+**Live Link:** _Add your GitHub Pages URL here after publishing (`https://<YOUR-USERNAME>.github.io/student-dashboard-part2/`)_
 
 ## Overview
 
