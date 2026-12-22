@@ -16,7 +16,7 @@
     <!-- Offline Status Banner (Feature 4) -->
     <div id="offline-banner" class="offline-banner" role="alert" aria-live="assertive" hidden>
         <span class="offline-dot" aria-hidden="true"></span>
-        <span>You are currently offline. Your changes are still saved locally in this browser.</span>
+        <span>You are offline. Your changes are still saved on this device.</span>
     </div>
 
     <!-- Mobile Sidebar Overlay -->
@@ -85,7 +85,7 @@
                 </div>
                 <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme">
                     <span id="theme-icon" class="theme-icon" aria-hidden="true">🌙</span>
-                    <span id="theme-label">Switch to Dark Mode</span>
+                    <span id="theme-label">Switch to dark</span>
                 </button>
             </div>
         </aside>
@@ -102,7 +102,7 @@
                         </svg>
                     </button>
                     <div>
-                        <h1 id="greeting" class="greeting-title">Welcome back, Student!</h1>
+                        <h1 id="greeting" class="greeting-title">Welcome, student!</h1>
                         <p class="greeting-subtitle">Your Student Dashboard remembers your name, theme, tasks, and active filter.</p>
                     </div>
                 </div>
@@ -161,12 +161,12 @@
                     </div>
 
                     <form id="task-form" class="task-form" autocomplete="off">
-                        <label for="task-input" class="sr-only">New task description</label>
+                        <label for="task-input" class="sr-only">New task</label>
                         <input
                             id="task-input"
                             class="input"
                             type="text"
-                            placeholder="Add a new task (e.g., Finish JavaScript BOM lab)..."
+                            placeholder="New task..."
                             maxlength="140"
                             required
                         >
@@ -193,7 +193,7 @@
                     <ul id="task-list" class="task-list" aria-live="polite"></ul>
 
                     <div id="empty-state" class="empty-state" hidden>
-                        <p id="empty-state-title" class="empty-title">No tasks yet</p>
+                        <p id="empty-state-title" class="empty-title">No tasks yet.</p>
                         <p id="empty-state-desc" class="empty-desc">Add your first task above to start tracking your semester.</p>
                     </div>
                 </section>
@@ -209,7 +209,7 @@
                         </div>
 
                         <form id="name-form" class="name-form" autocomplete="off">
-                            <label for="name-input" class="field-label">Display Name</label>
+                            <label for="name-input" class="field-label">Your name</label>
                             <input
                                 id="name-input"
                                 class="input"

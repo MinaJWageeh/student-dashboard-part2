@@ -13,7 +13,6 @@ const TASKS_KEY = `${STORAGE_PREFIX}tasks`;
 const VIEWS_KEY = `${STORAGE_PREFIX}tab-views`;
 
 const VALID_FILTERS = ["all", "pending", "done"];
-const DEFAULT_DISPLAY_NAME = "Student";
 
 // Shared DOM references
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -99,7 +98,7 @@ function applyTheme(theme) {
     }
     if (themeLabel) {
         themeLabel.textContent =
-            currentTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+            currentTheme === "dark" ? "Switch to light" : "Switch to dark";
     }
 }
 
@@ -130,13 +129,11 @@ function renderGreeting() {
         greetingEl.textContent = `Welcome back, ${savedName}!`;
         sidebarNameEl.textContent = savedName;
         sidebarAvatarEl.textContent = getInitials(savedName);
-        nameInput.value = savedName;
         forgetNameBtn.disabled = false;
     } else {
-        greetingEl.textContent = `Welcome back, ${DEFAULT_DISPLAY_NAME}!`;
+        greetingEl.textContent = "Welcome, student!";
         sidebarNameEl.textContent = "Mina Joseph Wageeh";
         sidebarAvatarEl.textContent = "MJ";
-        nameInput.value = "";
         forgetNameBtn.disabled = true;
     }
 }
@@ -158,6 +155,7 @@ function handleSaveName(event) {
     }
 
     writeStorageItem(NAME_KEY, trimmed);
+    nameInput.value = "";
     renderGreeting();
     showNameFeedback("Name saved! It will stay after refreshing.");
 }
@@ -168,14 +166,13 @@ function handleForgetName() {
         return;
     }
 
-    const confirmed = window.confirm(
-        `Forget "${currentName}" and reset your greeting?`
-    );
+    const confirmed = window.confirm("Forget your saved name?");
     if (!confirmed) {
         return;
     }
 
     removeStorageItem(NAME_KEY);
+    nameInput.value = "";
     renderGreeting();
     showNameFeedback("Saved name removed.");
 }
@@ -293,7 +290,7 @@ function createTaskElement(task) {
     const label = document.createElement("label");
     label.className = "task-text";
     label.htmlFor = checkbox.id;
-    // Feature 5: ALWAYS use textContent, never innerHTML
+    // Feature 5: render all user and storage values safely as plain text
     label.textContent = task.text;
 
     const deleteBtn = document.createElement("button");
@@ -309,26 +306,25 @@ function createTaskElement(task) {
 
 function renderEmptyState() {
     if (tasks.length === 0) {
-        emptyStateTitle.textContent = "No tasks yet";
+        emptyStateTitle.textContent = "No tasks yet.";
         emptyStateDesc.textContent =
             "Add your first task above to start tracking your semester.";
         return;
     }
 
     if (searchQuery.trim() !== "") {
-        emptyStateTitle.textContent = "No matching tasks";
+        emptyStateTitle.textContent = "No tasks in this view.";
         emptyStateDesc.textContent = `Nothing matched "${searchQuery.trim()}". Try a different search or filter.`;
         return;
     }
 
+    emptyStateTitle.textContent = "No tasks in this view.";
     if (activeFilter === "pending") {
-        emptyStateTitle.textContent = "All caught up!";
         emptyStateDesc.textContent = "You have no pending tasks right now.";
         return;
     }
 
     if (activeFilter === "done") {
-        emptyStateTitle.textContent = "No completed tasks yet";
         emptyStateDesc.textContent =
             "Check off a task to see it appear under Done.";
     }
