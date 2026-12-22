@@ -40,9 +40,13 @@ A responsive Student Dashboard built with pure **HTML**, **CSS**, and **Vanilla 
 2. Start **Live Server** (open `index.html` with Live Server — avoid opening via `file://`).
 3. Refresh the page or share a link like `?filter=done` to test persistence.
 
-## Screenshot
+## Screenshots
 
-_Add a screenshot of your published dashboard here (e.g., `![Student Dashboard Screenshot](screenshot.png)`)._
+### Desktop View
+![Student Dashboard Desktop View by Mina Joseph Wageeh](screenshot.png)
+
+### Mobile View
+![Student Dashboard Mobile View by Mina Joseph Wageeh](screenshot-mobile.png)
 
 ## Git Workflow
 

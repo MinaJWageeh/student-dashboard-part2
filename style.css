@@ -131,6 +131,8 @@ code {
     display: grid;
     grid-template-columns: 256px 1fr;
     min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
 }
 
 /* Sidebar */
@@ -325,6 +327,11 @@ code {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    min-width: 0;
+}
+
+.topbar-left > div {
+    min-width: 0;
 }
 
 .greeting-title {
@@ -338,6 +345,7 @@ code {
     font-size: 14px;
     color: var(--muted);
     margin-top: 4px;
+    overflow-wrap: break-word;
 }
 
 .topbar-right {
@@ -493,6 +501,11 @@ code {
     flex-wrap: wrap;
 }
 
+.card-header > div {
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
 .card-title {
     font-size: 18px;
     font-weight: 600;
@@ -503,6 +516,7 @@ code {
     font-size: 13px;
     color: var(--muted);
     margin-top: 2px;
+    overflow-wrap: break-word;
 }
 
 /* Inputs & Buttons */
@@ -588,6 +602,7 @@ code {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 /* Task Form & Toolbar */
@@ -925,6 +940,11 @@ code {
 }
 
 @media (max-width: 560px) {
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .stats-grid {
         grid-template-columns: 1fr;
     }
