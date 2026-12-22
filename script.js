@@ -394,4 +394,158 @@ if (taskForm) {
     taskForm.addEventListener("submit", handleAddTaskSubmit);
 }
 
+// ============================================================
+// Feature 3: Filter in the URL (URLSearchParams + replaceState)
+// ============================================================
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+function readFilterFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const value = (params.get("filter") ?? "all").toLowerCase();
+    return VALID_FILTERS.includes(value) ? value : "all";
+}
+
+function updateFilterButtons() {
+    filterButtons.forEach((button) => {
+        const isActive = button.dataset.filter === activeFilter;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
+}
+
+function setFilter(nextFilter) {
+    const safeFilter = VALID_FILTERS.includes(nextFilter) ? nextFilter : "all";
+    activeFilter = safeFilter;
+
+    const params = new URLSearchParams(window.location.search);
+    params.set("filter", safeFilter);
+    const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+
+    updateFilterButtons();
+    renderTasks();
+}
+
+activeFilter = readFilterFromURL();
+updateFilterButtons();
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        setFilter(button.dataset.filter);
+    });
+});
+
 renderTasks();
+
+// ============================================================
+// Feature 4: Live Clock and Online / Offline Banner
+// ============================================================
+
+const liveClockEl = document.getElementById("live-clock");
+const offlineBanner = document.getElementById("offline-banner");
+const networkDot = document.getElementById("network-dot");
+
+let clockIntervalId = null;
+
+function updateClock() {
+    if (liveClockEl) {
+        liveClockEl.textContent = new Date().toLocaleTimeString();
+    }
+}
+
+function startClock() {
+    if (clockIntervalId !== null) {
+        window.clearInterval(clockIntervalId);
+    }
+    updateClock();
+    clockIntervalId = window.setInterval(updateClock, 1000);
+}
+
+function updateNetworkStatus() {
+    const isOnline = navigator.onLine;
+    if (offlineBanner) {
+        offlineBanner.hidden = isOnline;
+    }
+    if (networkDot) {
+        networkDot.classList.toggle("offline", !isOnline);
+    }
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+window.addEventListener("beforeunload", () => {
+    if (clockIntervalId !== null) {
+        window.clearInterval(clockIntervalId);
+        clockIntervalId = null;
+    }
+});
+
+startClock();
+updateNetworkStatus();
+
+// ============================================================
+// Bonus Features: Copy Link, Debounced Search & Tab Visit Counter
+// ============================================================
+
+const copyLinkBtn = document.getElementById("copy-link-btn");
+const copyLinkLabel = document.getElementById("copy-link-label");
+const taskSearchInput = document.getElementById("task-search");
+const visitCounterEl = document.getElementById("visit-counter");
+
+let copyFeedbackTimerId = null;
+
+async function handleCopyLink() {
+    try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyLinkLabel.textContent = "Copied!";
+    } catch {
+        copyLinkLabel.textContent = "Copy failed";
+    }
+
+    if (copyFeedbackTimerId !== null) {
+        window.clearTimeout(copyFeedbackTimerId);
+    }
+    copyFeedbackTimerId = window.setTimeout(() => {
+        copyLinkLabel.textContent = "Copy link";
+        copyFeedbackTimerId = null;
+    }, 1800);
+}
+
+let searchDebounceId = null;
+
+function handleSearchInput(event) {
+    const nextValue = event.target.value;
+    if (searchDebounceId !== null) {
+        window.clearTimeout(searchDebounceId);
+    }
+    searchDebounceId = window.setTimeout(() => {
+        searchQuery = nextValue;
+        renderTasks();
+        searchDebounceId = null;
+    }, 200);
+}
+
+function updateTabVisitCounter() {
+    if (!visitCounterEl) {
+        return;
+    }
+    try {
+        const previous = Number.parseInt(sessionStorage.getItem(VIEWS_KEY) ?? "0", 10);
+        const safePrevious = Number.isNaN(previous) ? 0 : previous;
+        const nextCount = safePrevious + 1;
+        sessionStorage.setItem(VIEWS_KEY, String(nextCount));
+        visitCounterEl.textContent = `Views in this tab: ${nextCount}`;
+    } catch {
+        visitCounterEl.textContent = "Views in this tab: 1";
+    }
+}
+
+if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", handleCopyLink);
+}
+if (taskSearchInput) {
+    taskSearchInput.addEventListener("input", handleSearchInput);
+}
+
+updateTabVisitCounter();
