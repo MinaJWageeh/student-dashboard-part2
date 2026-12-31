@@ -57,6 +57,16 @@ Built across three feature branches merged into `main`:
 - `feature/tasks` — Safe JSON helpers, immutable task CRUD, `textContent` rendering, and stats cards.
 - `feature/url-filter-and-info` — URL filter syncing, live clock, offline banner, copy link, debounced search, and `sessionStorage` visit counter.
 
+## Verification Checklist
+
+- [x] Theme follows `matchMedia` on first visit and persists after refresh (`student-dashboard:theme`).
+- [x] Display name is trimmed, saved (`student-dashboard:name`), and `Forget me` prompts `Forget your saved name?`.
+- [x] Tasks support add (button & Enter), toggle, and delete with safe `loadJSON`/`saveJSON` helpers (`student-dashboard:tasks`).
+- [x] Corrupted JSON in `localStorage` falls back cleanly without crashing the page.
+- [x] Filter buttons (`All`, `Pending`, `Done`) sync with `?filter=` using `URLSearchParams` and `history.replaceState`.
+- [x] Live clock runs on a single tracked `setInterval`, and the offline banner reacts to `online`/`offline` events.
+- [x] All user and stored text is rendered with `textContent` (`<b>hello</b>` renders as plain text).
+
 ## Author
 
 **Mina Joseph Wageeh** — GDG on Campus CIC
